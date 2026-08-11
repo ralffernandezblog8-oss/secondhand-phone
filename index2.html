@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="button.css">
+    <link rel="stylesheet" href="gallery-new.css">
+
+</head>
+
+<body>
+
+
+
+    <header>
+
+        <h1>DETAILS</h1>
+
+      
+
+    </header>
+
+
+
+
+    <div class="gallery-actions">
+
+        <a
+            href="index.html"
+            class="new-back-btn">
+
+            ← Back
+
+        </a>
+
+
+        <button
+            class="new-add-photo-btn"
+            onclick="openPhotoModal()">
+
+            ➕ Add
+
+        </button>
+
+    </div>
+
+
+
+    <div
+        id="photoGallery"
+        class="new-gallery">
+
+    </div>
+
+
+
+
+    <div
+        id="photoModal"
+        class="new-modal">
+
+
+        <div class="new-modal-content">
+
+
+            <span
+                class="new-close"
+                onclick="closePhotoModal()">
+
+                &times;
+
+            </span>
+
+
+            <h2>Add Gallery Item</h2>
+
+
+ 
+
+            <input
+                type="text"
+                id="photoLink"
+                placeholder="Photo URL / Google Drive URL">
+
+
+
+
+            <textarea
+                id="photoDescription"
+                rows="6"
+                placeholder="Write description..."></textarea>
+
+
+            <p class="input-help">
+                You can add photo, text, or both.
+            </p>
+
+
+            <button
+                class="save-gallery-btn"
+                onclick="addPhoto()">
+
+                ➕ Add
+
+            </button>
+
+          
+
+        </div>
+
+    </div>
+
+
+    <script src="index2.js"></script>
+
+</body>
+
+</html>

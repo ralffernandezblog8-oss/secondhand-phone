@@ -1,0 +1,894 @@
+
+
+body{
+
+    background:#111;
+
+    color:white;
+
+    overflow:hidden;
+
+}
+
+
+
+header{
+
+    background:#222;
+
+    color:white;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+header h1{
+
+    margin-bottom:5px;
+
+}
+
+header p{
+
+    color:#ccc;
+
+}
+
+
+
+
+.gallery-actions{
+
+    width:100%;
+
+    padding:15px 25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.new-back-btn{
+
+    text-decoration:none;
+
+    background:#333;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.new-back-btn:hover{
+
+    background:#555;
+
+}
+
+
+/* =========================
+   ADD PHOTO BUTTON
+========================= */
+
+.new-add-photo-btn{
+
+    border:none;
+
+    background:#4CAF50;
+
+    color:white;
+
+    padding:11px 20px;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.new-add-photo-btn:hover{
+
+    background:#388E3C;
+
+    transform:scale(1.05);
+
+}
+
+
+/* =========================
+   HORIZONTAL GALLERY
+========================= */
+
+.new-gallery{
+
+    width:100%;
+
+    height:calc(100vh - 150px);
+
+    display:flex;
+
+    gap:20px;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    padding:25px;
+
+    cursor:grab;
+
+    user-select:none;
+
+    scroll-behavior:smooth;
+
+    scroll-snap-type:x mandatory;
+
+    scrollbar-width:none;
+
+}
+
+.new-gallery::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+
+/* =========================
+   CARD WRAPPER
+========================= */
+
+.new-gallery .card{
+
+    width:340px;
+
+    min-width:340px;
+
+    flex-shrink:0;
+
+    scroll-snap-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    background:transparent;
+
+    overflow:visible;
+
+    transition:.3s;
+
+}
+
+
+/* =========================
+   CONTENT BOX
+========================= */
+
+.new-gallery .card .box{
+
+    width:100%;
+
+    height:470px;
+
+    min-height:470px;
+
+    background:#1f1f1f;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.45);
+
+}
+
+
+/* =========================
+   ACTIVE CENTER CARD
+========================= */
+
+.new-gallery .card.active{
+
+    transform:scale(1.03);
+
+}
+
+.new-gallery .card.active .box{
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.65);
+
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+.new-gallery .card .box img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+    display:block;
+
+    background:#333;
+
+    flex-shrink:0;
+
+}
+
+
+/* =========================
+   PHOTO ONLY
+========================= */
+
+.new-gallery .card .box img:only-child{
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.text-card{
+
+    flex:1;
+
+    min-height:0;
+
+    padding:20px;
+
+    color:white;
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    overflow-wrap:break-word;
+
+    overflow-y:auto;
+
+}
+
+
+/* =========================
+   PHOTO + TEXT
+========================= */
+
+.new-gallery .card.has-photo .text-card{
+
+    flex:1;
+
+    min-height:0;
+
+}
+
+
+/* =========================
+   TEXT SCROLLBAR
+========================= */
+
+.text-card::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.text-card::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:20px;
+
+}
+
+.text-card::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+/* =========================
+   DELETE BUTTON
+   OUTSIDE THE BOX
+========================= */
+
+.delete-gallery-btn{
+
+    width:100%;
+
+    height:50px;
+
+    min-height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#e53935;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.3);
+
+    flex-shrink:0;
+
+}
+
+.delete-gallery-btn:hover{
+
+    background:#b71c1c;
+
+    transform:translateY(-2px);
+
+}
+
+.delete-gallery-btn:active{
+
+    transform:scale(.97);
+
+}
+
+
+/* =========================
+   EMPTY GALLERY
+========================= */
+
+.empty-gallery{
+
+    width:100%;
+
+    text-align:center;
+
+    color:#aaa;
+
+    font-size:20px;
+
+    padding-top:80px;
+
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.new-modal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.7);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+
+/* =========================
+   MODAL CONTENT
+========================= */
+
+.new-modal-content{
+
+    background:#1f1f1f;
+
+    width:90%;
+
+    max-width:550px;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    position:relative;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.6);
+
+    animation:galleryPopup .25s;
+
+}
+
+
+/* =========================
+   POPUP
+========================= */
+
+@keyframes galleryPopup{
+
+    from{
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/* =========================
+   MODAL TITLE
+========================= */
+
+.new-modal-content h2{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.new-modal-content input,
+
+.new-modal-content textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    background:#2a2a2a;
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+
+/* =========================
+   TEXTAREA
+========================= */
+
+.new-modal-content textarea{
+
+    resize:none;
+
+    min-height:130px;
+
+}
+
+
+/* =========================
+   PLACEHOLDER
+========================= */
+
+.new-modal-content input::placeholder,
+
+.new-modal-content textarea::placeholder{
+
+    color:#aaa;
+
+}
+
+
+/* =========================
+   FOCUS
+========================= */
+
+.new-modal-content input:focus,
+
+.new-modal-content textarea:focus{
+
+    box-shadow:
+        0 0 0 2px #4CAF50;
+
+}
+
+
+/* =========================
+   HELP TEXT
+========================= */
+
+.input-help{
+
+    color:#aaa;
+
+    font-size:13px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-gallery-btn{
+
+    width:100%;
+
+    padding:13px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#4CAF50;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.save-gallery-btn:hover{
+
+    background:#388E3C;
+
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.new-close{
+
+    position:absolute;
+
+    right:15px;
+
+    top:8px;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    color:white;
+
+    line-height:1;
+
+}
+
+.new-close:hover{
+
+    color:red;
+
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:768px){
+
+    .new-gallery{
+
+        height:calc(100vh - 130px);
+
+        padding:
+
+            20px
+            calc(50vw - 140px);
+
+        gap:15px;
+
+    }
+
+
+    .new-gallery .card{
+
+        width:280px;
+
+        min-width:280px;
+
+    }
+
+
+    .new-gallery .card .box{
+
+        height:420px;
+
+        min-height:420px;
+
+    }
+
+
+    .new-gallery .card .box img{
+
+        height:190px;
+
+    }
+
+
+    .text-card{
+
+        font-size:14px;
+
+        padding:15px;
+
+    }
+
+
+    .delete-gallery-btn{
+
+        height:45px;
+
+        min-height:45px;
+
+        font-size:14px;
+
+    }
+
+
+    .gallery-actions{
+
+        padding:12px 15px;
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+
+    .new-gallery{
+
+        height:calc(100vh - 120px);
+
+        padding:
+
+            20px
+            calc(50vw - 130px);
+
+        gap:12px;
+
+    }
+
+
+    .new-gallery .card{
+
+        width:260px;
+
+        min-width:260px;
+
+    }
+
+
+    .new-gallery .card .box{
+
+        height:400px;
+
+        min-height:400px;
+
+    }
+
+
+    .new-gallery .card .box img{
+
+        height:170px;
+
+    }
+
+
+    .new-gallery .card.has-photo .text-card{
+
+        font-size:13px;
+
+        padding:15px;
+
+    }
+
+
+    .text-card{
+
+        font-size:13px;
+
+        padding:15px;
+
+    }
+
+
+    .delete-gallery-btn{
+
+        height:45px;
+
+        min-height:45px;
+
+        font-size:14px;
+
+        border-radius:10px;
+
+    }
+
+
+    .new-modal-content{
+
+        width:95%;
+
+        padding:20px;
+
+    }
+
+
+    .new-back-btn,
+
+    .new-add-photo-btn{
+
+        font-size:13px;
+
+        padding:9px 12px;
+
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL SCREEN
+========================= */
+
+@media(max-width:360px){
+
+    .new-gallery{
+
+        padding:
+
+            15px
+            calc(50vw - 120px);
+
+    }
+
+
+    .new-gallery .card{
+
+        width:240px;
+
+        min-width:240px;
+
+    }
+
+
+    .new-gallery .card .box{
+
+        height:380px;
+
+        min-height:380px;
+
+    }
+
+
+    .new-gallery .card .box img{
+
+        height:155px;
+
+    }
+
+}
+
+.new-design{
+
+    display:block;
+
+    width:100%;
+
+    padding:10px 12px;
+
+    margin-top:6px;
+
+    background:#4CAF50;
+
+    color:white;
+
+    text-decoration:none;
+
+    text-align:center;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.new-design:hover{
+
+    background:#388E3C;
+
+    transform:translateY(-2px);
+
+}
+
+.new-design:active{
+
+    transform:scale(.97);
+
+}

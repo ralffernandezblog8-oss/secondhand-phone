@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="button.css">
+</head>
+<body>
+
+    <header>
+        <h1>xxxxxxxx</h1>
+    
+    </header>
+
+    <div class="container">
+
+        <!-- Search -->
+        <div class="searchBox">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search..."
+                onkeyup="searchMedia()">
+        </div>
+
+       
+        <div id="gallery" class="gallery">
+            
+        </div>
+
+    </div>
+
+ 
+    <button class="fab" onclick="openModal()">+</button>
+
+    <div id="mediaModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2>Add Media</h2>
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Media Title">
+ 
+            <input
+                type="number"
+                id="price"
+                placeholder="Price">
+
+            <input
+                type="text"
+                id="link"
+                placeholder="Photo / Video / Google Drive / YouTube Link">
+
+            <input
+                type="text"
+                id="fbLink"
+                placeholder="Facebook Messenger Link">
+
+            <select id="type">
+                <option value="auto">Auto Detect</option>
+                <option value="photo">Photo</option>
+                <option value="video">Video</option>
+            </select>
+
+            <button onclick="addMedia()">
+                Save Media
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

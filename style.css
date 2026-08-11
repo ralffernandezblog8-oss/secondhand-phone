@@ -1,0 +1,419 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+
+header{
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    margin-bottom:5px;
+}
+
+header p{
+    color:#ccc;
+}
+
+/* Container */
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:20px auto;
+}
+
+/* Search */
+.searchBox{
+    margin-bottom:20px;
+}
+
+.searchBox input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+/* ===========================
+   SHOPEE STYLE GALLERY
+=========================== */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:16px;
+}
+
+/* Card */
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 18px rgba(0,0,0,.18);
+}
+
+/* Media */
+
+.card img,
+.card video,
+.card iframe{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+    border:none;
+    background:#eee;
+}
+
+/* Info */
+
+.info{
+    padding:10px;
+}
+
+.info h3{
+    font-size:14px;
+    line-height:18px;
+    height:36px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+/* Buttons */
+
+.info button{
+
+    width:100%;
+    padding:8px;
+
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:13px;
+
+    margin-top:6px;
+
+    transition:.3s;
+
+}
+
+/* Delete */
+
+.info button:first-of-type{
+
+    background:#e53935;
+
+}
+
+.info button:first-of-type:hover{
+
+    background:#c62828;
+
+}
+
+/* Message */
+
+.messageBtn{
+
+    background:#0084ff;
+
+}
+
+.messageBtn:hover{
+
+    background:#006fd6;
+
+}
+
+/* Floating Add Button */
+
+.fab{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:60px;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#d4a15c;
+
+    color:white;
+
+    font-size:34px;
+
+    cursor:pointer;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+
+    z-index:999;
+
+    transition:.3s;
+
+}
+
+.fab:hover{
+
+    transform:scale(1.1);
+
+}
+
+/* Modal */
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+/* Modal Box */
+
+.modal-content{
+
+    background:white;
+
+    width:90%;
+
+    max-width:450px;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    position:relative;
+
+    animation:popup .25s;
+
+}
+
+@keyframes popup{
+
+from{
+
+    transform:scale(.8);
+
+    opacity:0;
+
+}
+
+to{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+}
+
+.modal-content h2{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.modal-content input,
+
+.modal-content select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+
+    outline:none;
+
+}
+
+.modal-content input:focus,
+
+.modal-content select:focus{
+
+    border-color:#d4a15c;
+
+}
+
+.modal-content button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#d4a15c;
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+}
+
+.modal-content button:hover{
+
+    background:#b88644;
+
+}
+
+/* Close */
+
+.close{
+
+    position:absolute;
+
+    right:15px;
+
+    top:10px;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+}
+
+.close:hover{
+
+    color:red;
+
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.gallery{
+
+grid-template-columns:repeat(3,1fr);
+
+gap:12px;
+
+}
+
+.info h3{
+
+font-size:13px;
+
+height:32px;
+
+}
+
+.info button{
+
+font-size:12px;
+
+padding:7px;
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.gallery{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:10px;
+
+}
+
+.info{
+
+padding:8px;
+
+}
+
+.info h3{
+
+font-size:12px;
+
+height:30px;
+
+}
+
+.info button{
+
+font-size:11px;
+
+padding:6px;
+
+}
+
+.fab{
+
+width:55px;
+
+height:55px;
+
+font-size:30px;
+
+}
+
+.modal-content{
+
+width:95%;
+
+}
+
+
+}
+
+
+
+
+

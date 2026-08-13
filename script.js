@@ -2,6 +2,7 @@ const API =
     "https://backend-1-y4or.onrender.com";
 
 let mediaList = [];
+let currentFilter = "all";
 
 const token =
     localStorage.getItem("token");
@@ -15,9 +16,7 @@ const currentUsername =
 const currentRole =
     localStorage.getItem("role");
 
-
 loadMedia();
-
 
 async function loadMedia() {
 
@@ -42,6 +41,8 @@ async function loadMedia() {
 
         mediaList =
             data.media || [];
+
+        currentFilter = "all";
 
         display(mediaList);
 
@@ -68,7 +69,6 @@ async function loadMedia() {
 
 }
 
-
 function display(list) {
 
     const gallery =
@@ -81,7 +81,6 @@ function display(list) {
     }
 
     gallery.innerHTML = "";
-
 
     if (
         !list ||
@@ -98,17 +97,9 @@ function display(list) {
 
     }
 
-
     list.forEach(item => {
 
         let media = "";
-
-
-        /*
-        =========================================
-        PHOTO
-        =========================================
-        */
 
         if (
             item.type === "photo"
@@ -126,35 +117,23 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        VIDEO
-        =========================================
-        */
-
         else if (
             item.type === "video"
         ) {
 
             media = `
-                <video
-                    controls>
+                <video controls>
+
                     <source
                         src="${escapeHTML(item.link)}"
                     >
+
                     Your browser does not support video.
+
                 </video>
             `;
 
         }
-
-
-        /*
-        =========================================
-        YOUTUBE
-        =========================================
-        */
 
         else if (
             item.type === "youtube"
@@ -162,7 +141,6 @@ function display(list) {
 
             const id =
                 youtubeID(item.link);
-
 
             if (id) {
 
@@ -173,7 +151,9 @@ function display(list) {
                     </iframe>
                 `;
 
-            } else {
+            }
+
+            else {
 
                 media = `
                     <div class="no-media">
@@ -185,20 +165,12 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        GOOGLE DRIVE PHOTO
-        =========================================
-        */
-
         else if (
             item.type === "drivePhoto"
         ) {
 
             const photoURL =
                 drivePhoto(item.link);
-
 
             if (photoURL) {
 
@@ -212,7 +184,9 @@ function display(list) {
                     >
                 `;
 
-            } else {
+            }
+
+            else {
 
                 media = `
                     <div class="no-media">
@@ -224,20 +198,12 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        GOOGLE DRIVE VIDEO
-        =========================================
-        */
-
         else if (
             item.type === "driveVideo"
         ) {
 
             const videoURL =
                 driveVideo(item.link);
-
 
             if (videoURL) {
 
@@ -248,7 +214,9 @@ function display(list) {
                     </iframe>
                 `;
 
-            } else {
+            }
+
+            else {
 
                 media = `
                     <div class="no-media">
@@ -260,13 +228,6 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        UNSUPPORTED
-        =========================================
-        */
-
         else {
 
             media = `
@@ -277,24 +238,7 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        DELETE BUTTON
-        =========================================
-
-        ADMIN:
-        Can delete everybody.
-
-        USER:
-        Can delete only own media.
-
-        NOT LOGGED IN:
-        No delete button.
-        */
-
         let deleteButton = "";
-
 
         if (token) {
 
@@ -329,21 +273,12 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        MESSAGE BUTTON
-        =========================================
-        */
-
         let messageButton = "";
-
 
         const fbLink =
             item.fb_link ||
             item.fbLink ||
             "";
-
 
         if (fbLink) {
 
@@ -357,33 +292,17 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        OWNER INFORMATION
-        =========================================
-        */
-
         const owner =
             item.username ||
             "Unknown";
-
-
-        /*
-        =========================================
-        CARD
-        =========================================
-        */
 
         const card =
             document.createElement(
                 "div"
             );
 
-
         card.className =
             "card";
-
 
         card.innerHTML = `
 
@@ -425,18 +344,10 @@ function display(list) {
 
         `;
 
-
-        /*
-        =========================================
-        DELETE EVENT
-        =========================================
-        */
-
         const deleteBtn =
             card.querySelector(
                 ".delete-media-btn"
             );
-
 
         if (deleteBtn) {
 
@@ -453,18 +364,10 @@ function display(list) {
 
         }
 
-
-        /*
-        =========================================
-        MESSAGE EVENT
-        =========================================
-        */
-
         const messageBtn =
             card.querySelector(
                 ".messageBtn"
             );
-
 
         if (messageBtn) {
 
@@ -481,7 +384,6 @@ function display(list) {
 
         }
 
-
         gallery.appendChild(
             card
         );
@@ -490,12 +392,50 @@ function display(list) {
 
 }
 
+function showMyItems() {
 
-/*
-=========================================
-ADD MEDIA
-=========================================
-*/
+    if (!token) {
+
+        alert(
+            "Please login first."
+        );
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+    currentFilter =
+        "my";
+
+    const myItems =
+        mediaList.filter(
+            item => {
+
+                return (
+                    String(item.user_id) ===
+                    String(currentUserId)
+                );
+
+            }
+        );
+
+    display(myItems);
+
+}
+
+function showAllItems() {
+
+    currentFilter =
+        "all";
+
+    display(
+        mediaList
+    );
+
+}
 
 async function addMedia() {
 
@@ -512,13 +452,11 @@ async function addMedia() {
 
     }
 
-
     const title =
         document
             .getElementById("title")
             .value
             .trim();
-
 
     const price =
         document
@@ -526,13 +464,11 @@ async function addMedia() {
             .value
             .trim();
 
-
     const link =
         document
             .getElementById("link")
             .value
             .trim();
-
 
     const fbLink =
         document
@@ -540,12 +476,10 @@ async function addMedia() {
             .value
             .trim();
 
-
     const selectedType =
         document
             .getElementById("type")
             .value;
-
 
     if (
         title === "" ||
@@ -560,10 +494,8 @@ async function addMedia() {
 
     }
 
-
     let type =
         selectedType;
-
 
     if (
         type === "auto"
@@ -604,7 +536,6 @@ async function addMedia() {
         }
 
     }
-
 
     try {
 
@@ -648,10 +579,8 @@ async function addMedia() {
                 }
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -662,39 +591,33 @@ async function addMedia() {
 
         }
 
-
         document
             .getElementById("title")
             .value = "";
-
 
         document
             .getElementById("price")
             .value = "";
 
-
         document
             .getElementById("link")
             .value = "";
-
 
         document
             .getElementById("fbLink")
             .value = "";
 
-
         document
             .getElementById("type")
             .value = "auto";
 
-
         await loadMedia();
-
 
         closeModal();
 
+    }
 
-    } catch (error) {
+    catch (error) {
 
         console.error(error);
 
@@ -706,13 +629,6 @@ async function addMedia() {
     }
 
 }
-
-
-/*
-=========================================
-DELETE MEDIA
-=========================================
-*/
 
 async function removeMedia(id) {
 
@@ -726,17 +642,14 @@ async function removeMedia(id) {
 
     }
 
-
     const confirmDelete =
         confirm(
             "Delete this media and all its gallery items?"
         );
 
-
     if (!confirmDelete) {
         return;
     }
-
 
     try {
 
@@ -757,10 +670,8 @@ async function removeMedia(id) {
                 }
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -771,11 +682,11 @@ async function removeMedia(id) {
 
         }
 
-
         await loadMedia();
 
+    }
 
-    } catch (error) {
+    catch (error) {
 
         console.error(error);
 
@@ -788,13 +699,6 @@ async function removeMedia(id) {
 
 }
 
-
-/*
-=========================================
-SEARCH
-=========================================
-*/
-
 function searchMedia() {
 
     const search =
@@ -802,77 +706,106 @@ function searchMedia() {
             "search"
         );
 
-
     if (!search) {
         return;
     }
-
 
     const keyword =
         search.value
             .toLowerCase()
             .trim();
 
+    let filtered =
+        mediaList;
 
-    const filtered =
-        mediaList.filter(
-            item => {
+    if (
+        currentFilter === "my"
+    ) {
 
-                const title =
-                    String(
-                        item.title || ""
-                    )
-                    .toLowerCase();
+        filtered =
+            filtered.filter(
+                item => {
 
+                    return (
+                        String(item.user_id) ===
+                        String(currentUserId)
+                    );
 
-                const price =
-                    String(
-                        item.price || ""
-                    )
-                    .toLowerCase();
+                }
+            );
 
+    }
 
-                const username =
-                    String(
-                        item.username || ""
-                    )
-                    .toLowerCase();
+    if (
+        keyword !== ""
+    ) {
 
+        filtered =
+            filtered.filter(
+                item => {
 
-                return (
-                    title.includes(keyword) ||
-                    price.includes(keyword) ||
-                    username.includes(keyword)
-                );
+                    const title =
+                        String(
+                            item.title || ""
+                        )
+                        .toLowerCase();
 
-            }
-        );
+                    const price =
+                        String(
+                            item.price || ""
+                        )
+                        .toLowerCase();
 
+                    const username =
+                        String(
+                            item.username || ""
+                        )
+                        .toLowerCase();
 
-    display(filtered);
+                    return (
+                        title.includes(
+                            keyword
+                        )
+
+                        ||
+
+                        price.includes(
+                            keyword
+                        )
+
+                        ||
+
+                        username.includes(
+                            keyword
+                        )
+                    );
+
+                }
+            );
+
+    }
+
+    display(
+        filtered
+    );
 
 }
-
-
-/*
-=========================================
-YOUTUBE
-=========================================
-*/
 
 function isYoutube(link) {
 
     return (
         link.includes(
             "youtube.com"
-        ) ||
+        )
+
+        ||
+
         link.includes(
             "youtu.be"
         )
     );
 
 }
-
 
 function youtubeID(url) {
 
@@ -881,12 +814,16 @@ function youtubeID(url) {
         const parsed =
             new URL(url);
 
-
         if (
             parsed.hostname.includes(
                 "youtube.com"
-            ) &&
-            parsed.searchParams.get("v")
+            )
+
+            &&
+
+            parsed.searchParams.get(
+                "v"
+            )
         ) {
 
             return parsed
@@ -895,11 +832,13 @@ function youtubeID(url) {
 
         }
 
-
         if (
             parsed.hostname.includes(
                 "youtube.com"
-            ) &&
+            )
+
+            &&
+
             parsed.pathname.startsWith(
                 "/embed/"
             )
@@ -911,7 +850,6 @@ function youtubeID(url) {
                 .split("/")[0];
 
         }
-
 
         if (
             parsed.hostname.includes(
@@ -926,23 +864,17 @@ function youtubeID(url) {
 
         }
 
-
         return "";
 
-    } catch {
+    }
+
+    catch {
 
         return "";
 
     }
 
 }
-
-
-/*
-=========================================
-VIDEO
-=========================================
-*/
 
 function isVideo(link) {
 
@@ -951,13 +883,6 @@ function isVideo(link) {
 
 }
 
-
-/*
-=========================================
-GOOGLE DRIVE
-=========================================
-*/
-
 function isDrive(link) {
 
     return link.includes(
@@ -965,7 +890,6 @@ function isDrive(link) {
     );
 
 }
-
 
 function driveID(link) {
 
@@ -976,17 +900,14 @@ function driveID(link) {
                 /\/d\/([^\/]+)/
             );
 
-
         if (match) {
 
             return match[1];
 
         }
 
-
         const url =
             new URL(link);
-
 
         return (
             url.searchParams.get(
@@ -994,59 +915,51 @@ function driveID(link) {
             ) || ""
         );
 
-    } catch {
+    }
+
+    catch {
 
         return "";
 
     }
 
 }
-
 
 function drivePhoto(link) {
 
     const id =
         driveID(link);
 
-
     if (!id) {
         return "";
     }
 
-
-    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000`;
+    return (
+        `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000`
+    );
 
 }
-
 
 function driveVideo(link) {
 
     const id =
         driveID(link);
 
-
     if (!id) {
         return "";
     }
 
-
-    return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+    return (
+        `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`
+    );
 
 }
-
-
-/*
-=========================================
-MESSAGE
-=========================================
-*/
 
 function openMessage(link) {
 
     if (!link) {
         return;
     }
-
 
     window.open(
         link,
@@ -1055,20 +968,12 @@ function openMessage(link) {
 
 }
 
-
-/*
-=========================================
-MODAL
-=========================================
-*/
-
 function openModal() {
 
     const modal =
         document.getElementById(
             "mediaModal"
         );
-
 
     if (modal) {
 
@@ -1079,14 +984,12 @@ function openModal() {
 
 }
 
-
 function closeModal() {
 
     const modal =
         document.getElementById(
             "mediaModal"
         );
-
 
     if (modal) {
 
@@ -1096,13 +999,6 @@ function closeModal() {
     }
 
 }
-
-
-/*
-=========================================
-LOGOUT
-=========================================
-*/
 
 function logout() {
 
@@ -1122,18 +1018,10 @@ function logout() {
         "role"
     );
 
-
     window.location.href =
         "login.html";
 
 }
-
-
-/*
-=========================================
-BUTTON VISIBILITY
-=========================================
-*/
 
 function updateAuthButtons() {
 
@@ -1142,24 +1030,25 @@ function updateAuthButtons() {
             ".login-btn"
         );
 
-
     const registerBtn =
         document.querySelector(
             ".register-btn"
         );
-
 
     const logoutBtn =
         document.querySelector(
             ".logout-btn"
         );
 
-
     const addBtn =
         document.querySelector(
             ".add-media-btn"
         );
 
+    const filterButtons =
+        document.querySelector(
+            ".item-filter-buttons"
+        );
 
     if (token) {
 
@@ -1170,7 +1059,6 @@ function updateAuthButtons() {
 
         }
 
-
         if (registerBtn) {
 
             registerBtn.style.display =
@@ -1178,39 +1066,44 @@ function updateAuthButtons() {
 
         }
 
-
         if (logoutBtn) {
 
             logoutBtn.style.display =
-                "inline-block";
+                "inline-flex";
 
         }
-
 
         if (addBtn) {
 
             addBtn.style.display =
-                "inline-block";
+                "inline-flex";
 
         }
 
-    } else {
+        if (filterButtons) {
+
+            filterButtons.style.display =
+                "flex";
+
+        }
+
+    }
+
+    else {
 
         if (loginBtn) {
 
             loginBtn.style.display =
-                "inline-block";
+                "inline-flex";
 
         }
-
 
         if (registerBtn) {
 
             registerBtn.style.display =
-                "inline-block";
+                "inline-flex";
 
         }
-
 
         if (logoutBtn) {
 
@@ -1219,10 +1112,16 @@ function updateAuthButtons() {
 
         }
 
-
         if (addBtn) {
 
             addBtn.style.display =
+                "none";
+
+        }
+
+        if (filterButtons) {
+
+            filterButtons.style.display =
                 "none";
 
         }
@@ -1230,13 +1129,6 @@ function updateAuthButtons() {
     }
 
 }
-
-
-/*
-=========================================
-ESCAPE HTML
-=========================================
-*/
 
 function escapeHTML(value) {
 
@@ -1269,13 +1161,6 @@ function escapeHTML(value) {
 
 }
 
-
-/*
-=========================================
-MODAL CLICK
-=========================================
-*/
-
 window.addEventListener(
     "click",
     function(event) {
@@ -1284,7 +1169,6 @@ window.addEventListener(
             document.getElementById(
                 "mediaModal"
             );
-
 
         if (
             modal &&
@@ -1298,25 +1182,16 @@ window.addEventListener(
     }
 );
 
-
-/*
-=========================================
-SEARCH EVENT
-=========================================
-*/
-
 document.addEventListener(
     "DOMContentLoaded",
     function() {
 
         updateAuthButtons();
 
-
         const search =
             document.getElementById(
                 "search"
             );
-
 
         if (search) {
 

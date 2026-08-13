@@ -1,66 +1,36 @@
 const API =
     "https://backend-1-y4or.onrender.com";
 
-
-/* =========================================================
-   AUTHENTICATION
-========================================================= */
-
 const token =
     localStorage.getItem("token");
-
 
 const currentUserId =
     Number(
         localStorage.getItem("userId")
     );
 
-
 const currentRole =
     localStorage.getItem("role");
-
 
 const isLoggedIn =
     !!token;
 
-
 const isAdmin =
     currentRole === "admin";
-
-
-/* =========================================================
-   GET MEDIA / GALLERY ID
-========================================================= */
 
 const params =
     new URLSearchParams(
         window.location.search
     );
 
-
 const galleryId =
     params.get("gallery");
 
-
-/* =========================================================
-   GALLERY DATA
-========================================================= */
-
 let galleryPhotos = [];
-
-
-/* =========================================================
-   START
-========================================================= */
 
 updateGalleryAuthUI();
 
 loadPhotos();
-
-
-/* =========================================================
-   AUTH UI
-========================================================= */
 
 function updateGalleryAuthUI() {
 
@@ -68,11 +38,6 @@ function updateGalleryAuthUI() {
         document.querySelector(
             ".new-add-photo-btn"
         );
-
-
-    /*
-     * GUEST
-     */
 
     if (!isLoggedIn) {
 
@@ -87,11 +52,6 @@ function updateGalleryAuthUI() {
 
     }
 
-
-    /*
-     * LOGGED IN
-     */
-
     if (addButton) {
 
         addButton.style.display =
@@ -101,22 +61,12 @@ function updateGalleryAuthUI() {
 
 }
 
-
-/* =========================================================
-   LOAD GALLERY
-========================================================= */
-
 async function loadPhotos() {
 
     const gallery =
         document.getElementById(
             "photoGallery"
         );
-
-
-    /*
-     * No gallery ID
-     */
 
     if (!galleryId) {
 
@@ -138,7 +88,6 @@ async function loadPhotos() {
 
     }
 
-
     try {
 
         const response =
@@ -148,10 +97,8 @@ async function loadPhotos() {
                 )}`
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -162,13 +109,10 @@ async function loadPhotos() {
 
         }
 
-
         galleryPhotos =
             data.gallery || [];
 
-
         displayPhotos();
-
 
     } catch (error) {
 
@@ -176,7 +120,6 @@ async function loadPhotos() {
             "LOAD GALLERY ERROR:",
             error
         );
-
 
         if (gallery) {
 
@@ -196,16 +139,7 @@ async function loadPhotos() {
 
 }
 
-
-/* =========================================================
-   ADD GALLERY ITEM
-========================================================= */
-
 async function addPhoto() {
-
-    /*
-     * Must login
-     */
 
     if (!isLoggedIn) {
 
@@ -217,34 +151,25 @@ async function addPhoto() {
 
     }
 
-
     const photoInput =
         document.getElementById(
             "photoLink"
         );
-
 
     const descriptionInput =
         document.getElementById(
             "photoDescription"
         );
 
-
     const photo =
         photoInput
             ? photoInput.value.trim()
             : "";
 
-
     const description =
         descriptionInput
             ? descriptionInput.value.trim()
             : "";
-
-
-    /*
-     * Validation
-     */
 
     if (
         photo === "" &&
@@ -259,15 +184,8 @@ async function addPhoto() {
 
     }
 
-
-    /*
-     * Convert Google Drive
-     * URL to thumbnail
-     */
-
     let finalPhoto =
         photo;
-
 
     if (
         finalPhoto !== "" &&
@@ -279,7 +197,6 @@ async function addPhoto() {
                 finalPhoto
             );
 
-
         if (!id) {
 
             alert(
@@ -290,18 +207,12 @@ async function addPhoto() {
 
         }
 
-
         finalPhoto =
             drivePhoto(
                 finalPhoto
             );
 
     }
-
-
-    /*
-     * Add to database
-     */
 
     try {
 
@@ -339,10 +250,8 @@ async function addPhoto() {
                 }
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -353,17 +262,11 @@ async function addPhoto() {
 
         }
 
-
-        /*
-         * Clear fields
-         */
-
         if (photoInput) {
 
             photoInput.value = "";
 
         }
-
 
         if (descriptionInput) {
 
@@ -371,20 +274,9 @@ async function addPhoto() {
 
         }
 
-
-        /*
-         * Reload gallery
-         */
-
         await loadPhotos();
 
-
-        /*
-         * Close modal
-         */
-
         closePhotoModal();
-
 
     } catch (error) {
 
@@ -392,7 +284,6 @@ async function addPhoto() {
             "ADD GALLERY ERROR:",
             error
         );
-
 
         alert(
             error.message ||
@@ -403,11 +294,6 @@ async function addPhoto() {
 
 }
 
-
-/* =========================================================
-   DISPLAY PHOTOS
-========================================================= */
-
 function displayPhotos() {
 
     const gallery =
@@ -415,20 +301,13 @@ function displayPhotos() {
             "photoGallery"
         );
 
-
     if (!gallery) {
 
         return;
 
     }
 
-
     gallery.innerHTML = "";
-
-
-    /*
-     * No items
-     */
 
     if (
         !galleryPhotos ||
@@ -449,20 +328,10 @@ function displayPhotos() {
 
     }
 
-
-    /*
-     * Loop
-     */
-
     galleryPhotos.forEach(
         item => {
 
             let content = "";
-
-
-            /* =================================================
-               PHOTO + DESCRIPTION
-            ================================================= */
 
             if (
                 item.photo &&
@@ -482,7 +351,6 @@ function displayPhotos() {
                         "
                     >
 
-
                     <div class="text-card">
 
                         ${escapeHTML(
@@ -494,11 +362,6 @@ function displayPhotos() {
                 `;
 
             }
-
-
-            /* =================================================
-               PHOTO ONLY
-            ================================================= */
 
             else if (
                 item.photo
@@ -522,11 +385,6 @@ function displayPhotos() {
 
             }
 
-
-            /* =================================================
-               DESCRIPTION ONLY
-            ================================================= */
-
             else {
 
                 content = `
@@ -543,19 +401,9 @@ function displayPhotos() {
 
             }
 
-
-            /* =================================================
-               DELETE BUTTON
-            ================================================= */
-
             let deleteButton = "";
 
-
             if (isLoggedIn) {
-
-                /*
-                 * ADMIN
-                 */
 
                 if (isAdmin) {
 
@@ -572,11 +420,6 @@ function displayPhotos() {
                     `;
 
                 }
-
-
-                /*
-                 * NORMAL USER
-                 */
 
                 else if (
                     Number(
@@ -600,20 +443,13 @@ function displayPhotos() {
 
             }
 
-
-            /* =================================================
-               CREATE CARD
-            ================================================= */
-
             const card =
                 document.createElement(
                     "div"
                 );
 
-
             card.className =
                 "card";
-
 
             if (item.photo) {
 
@@ -623,7 +459,6 @@ function displayPhotos() {
 
             }
 
-
             card.innerHTML = `
 
                 <div class="box">
@@ -632,21 +467,14 @@ function displayPhotos() {
 
                 </div>
 
-
                 ${deleteButton}
 
             `;
-
-
-            /* =================================================
-               DELETE EVENT
-            ================================================= */
 
             const deleteButtonElement =
                 card.querySelector(
                     ".delete-gallery-btn"
                 );
-
 
             if (
                 deleteButtonElement
@@ -662,7 +490,6 @@ function displayPhotos() {
                                     this.dataset.id
                                 );
 
-
                             deletePhoto(
                                 id
                             );
@@ -672,7 +499,6 @@ function displayPhotos() {
 
             }
 
-
             gallery.appendChild(
                 card
             );
@@ -680,32 +506,13 @@ function displayPhotos() {
         }
     );
 
-
-    /*
-     * Center card
-     */
-
     updateCenterCard();
-
-
-    /*
-     * Enable mouse/touch drag
-     */
 
     enableDrag();
 
 }
 
-
-/* =========================================================
-   DELETE GALLERY ITEM
-========================================================= */
-
 async function deletePhoto(id) {
-
-    /*
-     * Must login
-     */
 
     if (!isLoggedIn) {
 
@@ -717,11 +524,6 @@ async function deletePhoto(id) {
 
     }
 
-
-    /*
-     * Confirmation
-     */
-
     if (
         !confirm(
             "Delete this gallery item?"
@@ -731,7 +533,6 @@ async function deletePhoto(id) {
         return;
 
     }
-
 
     try {
 
@@ -752,10 +553,8 @@ async function deletePhoto(id) {
                 }
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -766,13 +565,7 @@ async function deletePhoto(id) {
 
         }
 
-
-        /*
-         * Reload
-         */
-
         await loadPhotos();
-
 
     } catch (error) {
 
@@ -780,7 +573,6 @@ async function deletePhoto(id) {
             "DELETE GALLERY ERROR:",
             error
         );
-
 
         alert(
             error.message ||
@@ -790,11 +582,6 @@ async function deletePhoto(id) {
     }
 
 }
-
-
-/* =========================================================
-   GOOGLE DRIVE
-========================================================= */
 
 function isDrive(link) {
 
@@ -806,63 +593,40 @@ function isDrive(link) {
 
 }
 
-
-/* =========================================================
-   GOOGLE DRIVE ID
-========================================================= */
-
 function driveID(link) {
 
     try {
-
-        /*
-         * /file/d/FILE_ID/
-         */
 
         let match =
             link.match(
                 /\/d\/([^\/]+)/
             );
 
-
         if (match) {
 
             return match[1];
 
         }
-
-
-        /*
-         * ?id=FILE_ID
-         */
 
         match =
             link.match(
                 /[?&]id=([^&]+)/
             );
 
-
         if (match) {
 
             return match[1];
 
         }
 
-
-        /*
-         * URLSearchParams fallback
-         */
-
         const url =
             new URL(link);
-
 
         return (
             url.searchParams.get(
                 "id"
             ) || ""
         );
-
 
     } catch {
 
@@ -872,11 +636,6 @@ function driveID(link) {
 
 }
 
-
-/* =========================================================
-   GOOGLE DRIVE PHOTO URL
-========================================================= */
-
 function drivePhoto(link) {
 
     const id =
@@ -884,13 +643,11 @@ function drivePhoto(link) {
             link
         );
 
-
     if (!id) {
 
         return "";
 
     }
-
 
     return (
         `https://drive.google.com/thumbnail?id=${encodeURIComponent(
@@ -900,11 +657,6 @@ function drivePhoto(link) {
 
 }
 
-
-/* =========================================================
-   CENTER CARD
-========================================================= */
-
 function updateCenterCard() {
 
     const container =
@@ -912,19 +664,16 @@ function updateCenterCard() {
             "photoGallery"
         );
 
-
     if (!container) {
 
         return;
 
     }
 
-
     const cards =
         document.querySelectorAll(
             "#photoGallery .card"
         );
-
 
     if (
         cards.length === 0
@@ -934,19 +683,15 @@ function updateCenterCard() {
 
     }
 
-
     const center =
         container.scrollLeft +
         container.clientWidth / 2;
 
-
     let nearest =
         null;
 
-
     let distanceMin =
         Infinity;
-
 
     cards.forEach(
         card => {
@@ -955,18 +700,15 @@ function updateCenterCard() {
                 card.offsetLeft +
                 card.offsetWidth / 2;
 
-
             const distance =
                 Math.abs(
                     center -
                     cardCenter
                 );
 
-
             card.classList.remove(
                 "active"
             );
-
 
             if (
                 distance <
@@ -976,7 +718,6 @@ function updateCenterCard() {
                 distanceMin =
                     distance;
 
-
                 nearest =
                     card;
 
@@ -984,7 +725,6 @@ function updateCenterCard() {
 
         }
     );
-
 
     if (nearest) {
 
@@ -996,11 +736,6 @@ function updateCenterCard() {
 
 }
 
-
-/* =========================================================
-   DRAG / TOUCH SLIDER
-========================================================= */
-
 function enableDrag() {
 
     const slider =
@@ -1008,29 +743,20 @@ function enableDrag() {
             "photoGallery"
         );
 
-
     if (!slider) {
 
         return;
 
     }
 
-
     let isDown =
         false;
-
 
     let startX =
         0;
 
-
     let scrollLeft =
         0;
-
-
-    /*
-     * MOUSE DOWN
-     */
 
     slider.onmousedown =
         function (event) {
@@ -1038,25 +764,17 @@ function enableDrag() {
             isDown =
                 true;
 
-
             slider.style.cursor =
                 "grabbing";
-
 
             startX =
                 event.pageX -
                 slider.offsetLeft;
 
-
             scrollLeft =
                 slider.scrollLeft;
 
         };
-
-
-    /*
-     * MOUSE UP
-     */
 
     slider.onmouseup =
         function () {
@@ -1064,16 +782,10 @@ function enableDrag() {
             isDown =
                 false;
 
-
             slider.style.cursor =
                 "grab";
 
         };
-
-
-    /*
-     * MOUSE LEAVE
-     */
 
     slider.onmouseleave =
         function () {
@@ -1081,16 +793,10 @@ function enableDrag() {
             isDown =
                 false;
 
-
             slider.style.cursor =
                 "grab";
 
         };
-
-
-    /*
-     * MOUSE MOVE
-     */
 
     slider.onmousemove =
         function (event) {
@@ -1101,33 +807,23 @@ function enableDrag() {
 
             }
 
-
             event.preventDefault();
-
 
             const x =
                 event.pageX -
                 slider.offsetLeft;
 
-
             const move =
                 x -
                 startX;
-
 
             slider.scrollLeft =
                 scrollLeft -
                 move;
 
-
             updateCenterCard();
 
         };
-
-
-    /*
-     * SCROLL
-     */
 
     slider.onscroll =
         function () {
@@ -1136,18 +832,11 @@ function enableDrag() {
 
         };
 
-
-    /*
-     * TOUCH
-     */
-
     let touchStart =
         0;
 
-
     let touchScroll =
         0;
-
 
     slider.ontouchstart =
         function (event) {
@@ -1157,12 +846,10 @@ function enableDrag() {
                     .touches[0]
                     .pageX;
 
-
             touchScroll =
                 slider.scrollLeft;
 
         };
-
 
     slider.ontouchmove =
         function (event) {
@@ -1173,11 +860,9 @@ function enableDrag() {
                     .pageX -
                 touchStart;
 
-
             slider.scrollLeft =
                 touchScroll -
                 move;
-
 
             updateCenterCard();
 
@@ -1185,16 +870,7 @@ function enableDrag() {
 
 }
 
-
-/* =========================================================
-   OPEN PHOTO MODAL
-========================================================= */
-
 function openPhotoModal() {
-
-    /*
-     * Must login
-     */
 
     if (!isLoggedIn) {
 
@@ -1206,12 +882,10 @@ function openPhotoModal() {
 
     }
 
-
     const modal =
         document.getElementById(
             "photoModal"
         );
-
 
     if (modal) {
 
@@ -1222,18 +896,12 @@ function openPhotoModal() {
 
 }
 
-
-/* =========================================================
-   CLOSE PHOTO MODAL
-========================================================= */
-
 function closePhotoModal() {
 
     const modal =
         document.getElementById(
             "photoModal"
         );
-
 
     if (modal) {
 
@@ -1244,11 +912,6 @@ function closePhotoModal() {
 
 }
 
-
-/* =========================================================
-   CLICK OUTSIDE MODAL
-========================================================= */
-
 window.addEventListener(
     "click",
     function (event) {
@@ -1257,7 +920,6 @@ window.addEventListener(
             document.getElementById(
                 "photoModal"
             );
-
 
         if (
             modal &&
@@ -1270,11 +932,6 @@ window.addEventListener(
 
     }
 );
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
 
 function escapeHTML(value) {
 

@@ -1,0 +1,60 @@
+.item-filter-buttons {
+    display: none;
+    gap: 8px;
+}
+
+.my-items-btn,
+.show-items-btn {
+    height: 42px;
+    border: none;
+    border-radius: 6px;
+    padding: 0 16px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.my-items-btn {
+    background: #6f42c1;
+}
+
+.my-items-btn:hover {
+    background: #59339d;
+    transform: translateY(-1px);
+    box-shadow:
+        0 3px 8px
+        rgba(111, 66, 193, .25);
+}
+
+.show-items-btn {
+    background: #0d6efd;
+}
+
+.show-items-btn:hover {
+    background: #0b5ed7;
+    transform: translateY(-1px);
+    box-shadow:
+        0 3px 8px
+        rgba(13, 110, 253, .25);
+}
+
+@media (max-width: 768px) {
+
+    .item-filter-buttons {
+        width: 100%;
+    }
+
+    .my-items-btn,
+    .show-items-btn {
+        flex: 1;
+    }
+
+}

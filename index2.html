@@ -11,83 +11,31 @@
 
     <title>Gallery</title>
 
-
-    <!-- MAIN CSS -->
-
     <link
         rel="stylesheet"
         href="style.css">
-
-
-    <!-- BUTTON CSS -->
 
     <link
         rel="stylesheet"
         href="button.css">
 
-
-    <!-- GALLERY CSS -->
-
     <link
         rel="stylesheet"
         href="gallery-new.css">
 
-
 </head>
-
 
 <body>
 
-
-    <!-- =====================================================
-         HEADER
-    ====================================================== -->
-
     <header>
 
+        
 
-        <!-- LOGIN / REGISTER -->
-
-        <div class="auth-buttons">
-
-
-            <a
-                href="login.html"
-                class="login-btn">
-
-                Login
-
-            </a>
-
-
-            <a
-                href="register.html"
-                class="register-btn">
-
-                Register
-
-            </a>
-
-
-        </div>
-
-
-
-        <h1>DETAILS</h1>
-
+        <h1 class="details-title">DETAILS</h1>
 
     </header>
 
-
-
-    <!-- =====================================================
-         GALLERY ACTIONS
-    ====================================================== -->
-
     <div class="gallery-actions">
-
-
-        <!-- BACK -->
 
         <a
             href="index.html"
@@ -96,17 +44,6 @@
             ← Back
 
         </a>
-
-
-
-        <!-- ADD -->
-
-        <!--
-            Hidden by default.
-
-            index2.js will show this
-            when the user is logged in.
-        -->
 
         <button
             id="addPhotoButton"
@@ -117,14 +54,7 @@
 
         </button>
 
-
     </div>
-
-
-
-    <!-- =====================================================
-         GALLERY
-    ====================================================== -->
 
     <div
         id="photoGallery"
@@ -132,22 +62,12 @@
 
     </div>
 
-
-
-    <!-- =====================================================
-         ADD GALLERY MODAL
-    ====================================================== -->
-
     <div
         id="photoModal"
         class="new-modal">
 
-
         <div
             class="new-modal-content">
-
-
-            <!-- CLOSE -->
 
             <span
                 class="new-close"
@@ -157,45 +77,25 @@
 
             </span>
 
-
-
-            <!-- TITLE -->
-
             <h2>
                 Add Gallery Item
             </h2>
-
-
-
-            <!-- PHOTO -->
 
             <input
                 type="text"
                 id="photoLink"
                 placeholder="Photo URL / Google Drive URL">
 
-
-
-            <!-- DESCRIPTION -->
-
             <textarea
                 id="photoDescription"
                 rows="6"
                 placeholder="Write description..."></textarea>
-
-
-
-            <!-- HELP -->
 
             <p class="input-help">
 
                 You can add photo, text, or both.
 
             </p>
-
-
-
-            <!-- SAVE -->
 
             <button
                 class="save-gallery-btn"
@@ -205,20 +105,11 @@
 
             </button>
 
-
         </div>
-
 
     </div>
 
-
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
     <script src="index2.js"></script>
-
 
 </body>
 

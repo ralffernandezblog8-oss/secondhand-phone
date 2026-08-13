@@ -1,7 +1,6 @@
 const API =
     "https://backend-1-y4or.onrender.com";
 
-
 async function login() {
 
     const username =
@@ -19,7 +18,6 @@ async function login() {
     const message =
         document.getElementById("message");
 
-
     if (
         username === "" ||
         password === ""
@@ -31,7 +29,6 @@ async function login() {
         return;
 
     }
-
 
     try {
 
@@ -57,10 +54,8 @@ async function login() {
                 }
             );
 
-
         const data =
             await response.json();
-
 
         if (!response.ok) {
 
@@ -71,7 +66,6 @@ async function login() {
 
         }
 
-
         if (!data.token) {
 
             throw new Error(
@@ -80,20 +74,10 @@ async function login() {
 
         }
 
-
-        /*
-         * Save JWT token
-         */
-
         localStorage.setItem(
             "token",
             data.token
         );
-
-
-        /*
-         * Save user information
-         */
 
         if (data.user) {
 
@@ -114,14 +98,8 @@ async function login() {
 
         }
 
-
-        /*
-         * Go to main page
-         */
-
         window.location.href =
             "index.html";
-
 
     } catch (error) {
 
@@ -129,7 +107,6 @@ async function login() {
             "LOGIN ERROR:",
             error
         );
-
 
         message.textContent =
             error.message ||
